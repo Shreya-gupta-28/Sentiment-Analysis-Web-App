@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>SentimentScope</h1>
+
+    <p class="subtitle">Analyze sentiment, emotion, and tone in any text.
+    </p>
+
+    <p>Enter text below and analyze its sentiment.</p>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            rows="6"
+            placeholder="Enter your text here..."
+            required>{{ user_text }}</textarea>
+        
+        <p class="hint">
+            Supports messages, reviews, comments, feedback, articles, and social media posts.
+        </p>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze Sentiment
+        </button>
+
+        <button type="button" onclick="window.location.href='/'">
+            New Analysis
+        </button>
+
+    </form>
+
+    {% if sentiment %}
+<div class="result" id="results">
+
+    <h2>Analysis Result</h2>
+
+    <div class="sentiment-badge" style="background-color: {{ color }};">
+        {{ sentiment }}
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Polarity</h3>
+            <p>{{ polarity }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Subjectivity</h3>
+            <p>{{ subjectivity }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Words</h3>
+            <p>{{ word_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Characters</h3>
+            <p>{{ char_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>VADER Score</h3>
+            <p>{{ vader_compound }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Strength</h3>
+            <p>{{ (vader_compound * 100)|round(1) }}%</p>
+        </div>
+
+    </div>
+
+</div>
+
+    <p class="meter-title">
+        <strong>Sentiment Meter:</strong>
+    </p>
+    
+    <p>Meter Width: {{ ((vader_compound + 1) / 2) * 100 }}%</p>
+    
+    <div class="meter">
+        <div
+            class="fill"
+            style="width: {{ ((vader_compound + 1)/2)*100 }}%;
+                   background-color: {{ color }};">
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+    window.onload = function() {
+        const results = document.getElementById("results");
+
+        if(results){
+            results.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    };
+</script>
+
+<footer>
+    Built with Flask, TextBlob, and VADER
+</footer>
+
+</body>
+</html>
